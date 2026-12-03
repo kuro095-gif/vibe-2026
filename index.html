@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 수업에 필요한 앱, 내가 만든다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-card: #ffffff;
+      --text-main: #10231F;
+      --text-sub: #4B605A;
+      --accent-1: #00463C;
+      --accent-2: #0B5A4E;
+      --lime: #E6F5C8;
+      --coral: #FF6F59;
+      --border-soft: #D5E3DE;
+      --cream-btn: #EEF4F1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E3EFEA 0%, #F6F9F7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 36px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 70, 60, 0.14);
+    }
+    .hero { position: relative; line-height: 0; background: var(--accent-2); }
+    .hero img { width: 100%; height: auto; display: block; opacity: .55; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; line-height: 1.35; padding: 20px;
+      background: linear-gradient(180deg, rgba(0,70,60,.35), rgba(0,70,60,.75));
+    }
+    .badge {
+      display: inline-block; background: var(--lime); color: var(--accent-1);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+      white-space: nowrap;
+    }
+    .hero-overlay h1 { font-size: clamp(22px, 6.4vw, 28px); font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .hero-overlay p { font-size: 13.5px; font-weight: 500; color: #E6F5C8; }
+    .content { padding: 22px 20px 26px; }
+    .block + .block { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--border-soft); }
+    .guide-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .guide-desc { font-size: 13px; color: var(--text-sub); line-height: 1.55; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; font-family: inherit; font-size: 15px; color: var(--text-main);
+      background: #F8FBFA; border: 1.5px solid var(--border-soft); border-radius: 12px;
+      padding: 11px 13px; outline: none; resize: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(0,70,60,.14); background: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 12px; }
+    .chips button {
+      font-family: inherit; font-size: 12.5px; font-weight: 500; color: var(--accent-1);
+      background: var(--lime); border: none; border-radius: 999px; padding: 6px 11px; cursor: pointer;
+    }
+    .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .btn {
+      width: 100%; border: none; border-radius: 14px; padding: 14px 16px;
+      font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; transition: transform .12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 6px 16px rgba(0,70,60,.25); }
+    .btn-gmail { background: #fff; color: var(--text-main); border: 1.5px solid #B9D3CA; }
+    .btn-copy { background: var(--cream-btn); color: var(--text-sub); font-size: 13.5px; padding: 12px 14px; }
+    .footer-note { margin-top: 12px; text-align: center; font-size: 11.5px; color: #6E827C; line-height: 1.5; }
+    .code-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--lime); border-radius: 14px; padding: 12px 14px; margin-top: 4px;
+    }
+    .code-box b { font-size: 20px; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--accent-1); }
+    .code-box button { font-family: inherit; font-size: 12.5px; font-weight: 700; border: none; border-radius: 10px; padding: 8px 12px; background: var(--accent-1); color: #fff; cursor: pointer; }
+    .apps h3 { font-size: 13px; color: var(--accent-1); margin: 14px 0 6px; }
+    .apps a {
+      display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+      padding: 10px 2px; border-bottom: 1px solid #EDF3F0; text-decoration: none; color: var(--text-main);
+    }
+    .apps a b { font-size: 14.5px; font-weight: 700; }
+    .apps a span { font-size: 12px; color: var(--text-sub); text-align: right; }
+    .qr-section { text-align: center; }
+    .qr-box { display: inline-flex; flex-direction: column; align-items: center; background: #F8FBFA; border: 1.5px solid var(--border-soft); border-radius: 18px; padding: 14px 18px 12px; }
+    .qr-title { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+    .qr-box img { width: 160px; height: 160px; display: block; background: #fff; border-radius: 10px; }
+    .qr-url { margin-top: 8px; font-size: 11px; color: var(--text-sub); word-break: break-all; }
+    .sign { text-align: center; font-size: 12px; color: var(--text-sub); margin-top: 18px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+      background: rgba(16,35,31,.92); color: #fff; font-size: 13.5px; font-weight: 500;
+      padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="hero">
+      <img src="hero.jpg" alt="교사가 직접 만든 웹앱 여섯 개의 첫 화면 모음" />
+      <div class="hero-overlay">
+        <span class="badge">12. 9.(수) · 보성 다비치콘도 제암홀</span>
+        <h1>내 수업에 필요한 앱,<br />내가 만든다</h1>
+        <p>바이브코딩 수업나눔에 함께해 주셔서 감사합니다</p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="block">
+        <div class="guide-title">🙋 유재현 선생님께 질문하기</div>
+        <p class="guide-desc">
+          발표를 들으며 궁금했던 점을 적고 버튼을 누르시면, 받는 사람과 제목이 채워진 메일 창이 바로 열립니다. 비워 두고 보내셔도 됩니다.
+        </p>
+
+        <div class="field">
+          <label for="sender">소속 / 성함 (선택)</label>
+          <input type="text" id="sender" placeholder="예: 보성OO고 김선생님" />
+        </div>
+
+        <div class="field">
+          <label for="memo">질문이나 전하고 싶은 말 (선택)</label>
+          <textarea id="memo" rows="4" placeholder="예: 우리 학교 단어시험도 AI로 채점해 보고 싶은데, 어디서부터 시작하면 될까요?"></textarea>
+        </div>
+
+        <div class="chips" aria-label="자주 묻는 질문 넣기">
+          <button type="button" data-q="처음 시작할 때 어떤 AI를 쓰면 좋을까요?">어떤 AI로 시작?</button>
+          <button type="button" data-q="만든 앱을 학생들에게 링크로 나눠 주는 방법이 궁금합니다.">링크로 나누는 법</button>
+          <button type="button" data-q="단어시험 AI 채점을 저도 해 보고 싶습니다. 어떻게 하셨나요?">단어시험 채점</button>
+          <button type="button" data-q="AI 영어동화 웹앱을 우리 반에서도 써 볼 수 있을까요?">동화 웹앱 써 보기</button>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="openMailApp()">📧 기본 메일 앱으로 질문 보내기</button>
+          <button type="button" class="btn btn-gmail" onclick="openGmail()">✉️ Gmail로 질문 보내기</button>
+          <button type="button" class="btn btn-copy" onclick="copyText(CONFIG.email, '이메일 주소가 복사되었어요! 📋')">📋 이메일 주소 복사 (kuro095@gmail.com)</button>
+        </div>
+        <p class="footer-note">메일 창이 열리면 마지막으로 <strong>‘보내기’</strong> 버튼을 꼭 눌러 주세요!</p>
+      </div>
+
+      <div class="block">
+        <div class="guide-title">📖 AI 영어동화 웹앱 체험</div>
+        <p class="guide-desc">웹앱 시작 화면에서 아래 수업 코드를 넣으면 학생 화면 그대로 체험할 수 있습니다.</p>
+        <div class="code-box">
+          <b id="class-code">7953E89F75</b>
+          <button type="button" onclick="copyText('7953E89F75', '수업 코드가 복사되었어요! 📋')">코드 복사</button>
+        </div>
+      </div>
+
+      <div class="block apps">
+        <div class="guide-title">📱 오늘 소개한 웹앱 14개</div>
+        <p class="guide-desc">누르면 바로 열립니다. 모두 코딩 대신 AI와 대화로 만들었습니다.</p>
+        <div id="apps"></div>
+      </div>
+
+      <div class="block qr-section">
+        <div class="qr-box">
+          <div class="qr-title">📱 이 페이지 공유용 QR코드</div>
+          <img src="qr.svg" alt="이 페이지 QR코드" />
+          <div class="qr-url">https://kuro095-gif.github.io/vibe-2026/</div>
+        </div>
+        <p class="sign">순천청암고등학교 교사 유재현</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CONFIG = {
+      email: "kuro095@gmail.com",
+      subject: "[수업나눔의 날 바이브코딩 발표] 질문드립니다",
+      defaultMemo: "오늘 발표 잘 들었습니다. 감사합니다!"
+    };
+
+    const APPS = [
+      ['학생 수업과 게임', [
+        ['sky-stack', '하늘까지 탑 쌓기', '블록 쌓으며 문제 풀기'],
+        ['flappy-gugudan', '남극 구구단 비행', '날면서 구구단'],
+        ['orbital-guardian', 'ORBITAL GUARDIAN', '레트로 우주 슈팅'],
+        ['english-story-studio', 'English Story Studio', 'AI 영어동화 작품 모음'],
+        ['english-2026', '영어교과연구회 성과발표', '12/2 발표 인사 페이지'],
+        ['digital-literacy-webzine', '슬기로운 디지털 문해생활', '수업 12편 웹진']
+      ]],
+      ['학교 현장', [
+        ['cheongam-kiosk', '순천청암고 키오스크', '학교 안내 터치 화면'],
+        ['guide', '순천청암고 길안내', '건물·층 길찾기'],
+        ['meal', '청암 오늘의 급식', '나이스 급식 연동'],
+        ['led-board', '내 폰 전광판', '휴대폰 LED 전광판']
+      ]],
+      ['업무와 연수', [
+        ['ib-conference', '2026 전남 IB 콘퍼런스', '참가 신청·강의자료'],
+        ['research-school-webzine', '연구학교 운영 길라잡이', '책자를 웹진으로'],
+        ['donghaeng-hub', '『동행』 투고 허브', '원고 검토·제출'],
+        ['book-request', '연구회 도서구매신청', '신청과 관리자 화면']
+      ]]
+    ];
+    const box = document.getElementById('apps');
+    APPS.forEach(function (g) {
+      const h = document.createElement('h3'); h.textContent = g[0]; box.appendChild(h);
+      g[1].forEach(function (a) {
+        const link = document.createElement('a');
+        link.href = 'https://kuro095-gif.github.io/' + a[0] + '/';
+        link.target = '_blank'; link.rel = 'noopener';
+        const b = document.createElement('b'); b.textContent = a[1];
+        const s = document.createElement('span'); s.textContent = a[2];
+        link.appendChild(b); link.appendChild(s); box.appendChild(link);
+      });
+    });
+
+    document.querySelectorAll('.chips button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const memo = document.getElementById('memo');
+        memo.value = memo.value ? memo.value + '\n' + btn.dataset.q : btn.dataset.q;
+        memo.focus();
+      });
+    });
+
+    function buildMailContent() {
+      const sender = document.getElementById("sender").value.trim();
+      const memo = document.getElementById("memo").value.trim() || CONFIG.defaultMemo;
+      const subject = sender ? `${CONFIG.subject} (${sender})` : CONFIG.subject;
+      const lines = [
+        "안녕하세요, 유재현 선생님!",
+        "12월 9일 보성 다비치콘도 '2026 AI 활용 영어교육 수업나눔의 날' 바이브코딩 발표를 들었습니다.",
+        "",
+        `- 소속 / 성함: ${sender || "(직접 입력)"}`,
+        `- 질문이나 전하고 싶은 말: ${memo}`
+      ];
+      return { subject, body: lines.join("\r\n") };
+    }
+
+    function openMailApp() {
+      const { subject, body } = buildMailContent();
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast("메일 앱을 열고 있어요! ✉️");
+    }
+
+    function openGmail() {
+      const { subject, body } = buildMailContent();
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.email)}` +
+        `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("Gmail 작성 화면을 열고 있어요! ✉️");
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else { fallbackCopy(text, msg); }
+    }
+    function fallbackCopy(text, msg) {
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand("copy"); document.body.removeChild(t); showToast(msg);
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg; toast.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>
